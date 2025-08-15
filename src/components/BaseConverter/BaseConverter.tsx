@@ -12,6 +12,18 @@ interface Props {
   openSnackbar: (base: string) => void;
 }
 
+function baseToBigInt(str: string, base: number): bigint {
+  const numbersAndAlphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  let result = BigInt(0);
+  const upperStr = str.toUpperCase();
+  for (const char of upperStr) {
+    const value = BigInt(numbersAndAlphabet.indexOf(char));
+    if (value < BigInt(0) || value >= BigInt(base)) return BigInt(0);
+    result = result * BigInt(base) + value;
+  }
+  return result;
+}
+
 function BaseConverter({
   onCalculated,
   isHeadingSpaceLow,
@@ -30,7 +42,7 @@ function BaseConverter({
     if (!validateInput(inputValue, dropDownOneValue))
       return openSnackbar(getBaseName(dropDownOneValue));
     onCalculated(
-      parseInt(inputValue, dropDownOneValue)
+      baseToBigInt(inputValue, dropDownOneValue)
         .toString(dropDownTwoValue)
         .toUpperCase()
     );
