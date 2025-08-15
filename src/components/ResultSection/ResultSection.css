@@ -11,4 +11,5 @@
 }
 .result-section .result {
   margin: 15px 0;
+  overflow-wrap: break-word;
 }

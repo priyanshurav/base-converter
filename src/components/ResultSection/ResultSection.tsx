@@ -7,12 +7,12 @@ interface Props {
 
 function ResultSection({ result }: Props) {
   return (
-    <div className="result-section">
-      <div className="result-heading">Result:</div>
-      <h3 className="result" style={{ height: '25px' }}>
+    <section className="result-section">
+      <h2 className="result-heading">Result:</h2>
+      <span className="result" style={{ height: '25px' }}>
         {result}
-      </h3>
-    </div>
+      </span>
+    </section>
   );
 }
 
