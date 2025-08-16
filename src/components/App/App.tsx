@@ -55,6 +55,7 @@ function App() {
             marginBlock: '30px',
             width: isShort ? '100vw' : '425px',
             backgroundColor: dark ? darkBgColor : lightBgColor,
+            position: 'relative',
           }}
         >
           <BaseConverter
