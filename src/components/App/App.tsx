@@ -1,27 +1,26 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import './App.css';
-import {
-  IconButton,
-  MuiThemeProvider,
-  createMuiTheme,
-  Tooltip,
-  Paper,
-  useMediaQuery,
-  Snackbar,
-  SnackbarContent,
-} from '@material-ui/core';
 import { darkBgColor, lightBgColor } from '../../colors';
-import { Brightness7, Brightness4, Close } from '@material-ui/icons';
 import { LOCAL_STORAGE_THEME_KEY } from '../../constants';
 import BaseConverter from '../BaseConverter/BaseConverter';
 import ResultSection from '../ResultSection/ResultSection';
-import { blue } from '@material-ui/core/colors';
+import { Brightness7, Brightness4, Close } from '@mui/icons-material';
+import {
+  useMediaQuery,
+  Paper,
+  Tooltip,
+  IconButton,
+  Snackbar,
+  SnackbarContent,
+} from '@mui/material';
+import { blue } from '@mui/material/colors';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
 
 function App() {
   const [dark, setDark] = useState(false);
   const [result, setResult] = useState('');
-  const theme = createMuiTheme({ palette: { type: dark ? 'dark' : 'light' } });
-  const isShort = useMediaQuery('(max-width: 375px)');
+  const theme = createTheme({ palette: { mode: dark ? 'dark' : 'light' } });
+  const isShort = useMediaQuery('(max-width: 425px)');
   const isHeadingSpaceLow = useMediaQuery('(max-width: 335px)');
   const [snackBarData, setSnackBarData] = useState({ open: false, text: '' });
   useEffect(() => {
@@ -44,7 +43,7 @@ function App() {
   const handleSnackBarClose = () => setSnackBarData({ open: false, text: '' });
 
   return (
-    <MuiThemeProvider theme={theme}>
+    <ThemeProvider theme={theme}>
       <div
         className="wrapper"
         style={{ backgroundColor: dark ? darkBgColor : lightBgColor }}
@@ -53,7 +52,8 @@ function App() {
           variant="outlined"
           style={{
             padding: '25px 30px',
-            width: isShort ? '100vw' : '375px',
+            marginBlock: '30px',
+            width: isShort ? '100vw' : '425px',
             backgroundColor: dark ? darkBgColor : lightBgColor,
           }}
         >
@@ -93,7 +93,7 @@ function App() {
           }
         />
       </Snackbar>
-    </MuiThemeProvider>
+    </ThemeProvider>
   );
 }
 

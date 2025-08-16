@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import './BaseConverter.css';
-import { Typography, TextField } from '@material-ui/core';
 import BaseInput from '../BaseInput/BaseInput';
 import validateInput from '../../utils/validateInput';
 import { Base } from '../../types';
 import { BASES } from '../../constants';
+import { IconButton, Typography, TextField } from '@mui/material';
+import { ContentCopy } from '@mui/icons-material';
 
 interface Props {
   onCalculated: (result: string) => void;
@@ -44,7 +45,7 @@ function BaseConverter({
     onCalculated(
       baseToBigInt(inputValue, dropDownOneValue)
         .toString(dropDownTwoValue)
-        .toUpperCase()
+        .toUpperCase(),
     );
   }, [
     dropDownOneValue,
@@ -59,25 +60,28 @@ function BaseConverter({
 
   return (
     <div className="base-converter">
+      {/* <IconButton>
+        <ContentCopy />
+      </IconButton> */}
       <Typography
         variant={isHeadingSpaceLow ? 'h5' : 'h4'}
         align="center"
-        style={{ userSelect: 'none', marginBottom: '5px' }}
+        style={{ userSelect: 'none', marginBottom: '30px' }}
       >
         Base Converter
       </Typography>
       <TextField
         label="Enter a value"
-        inputProps={{ 'aria-label': 'Enter a value' }}
+        slotProps={{ htmlInput: { 'aria-label': 'Enter a value' } }}
         onChange={(e) => setInputValue(e.target.value)}
-        style={{ width: '75%', margin: '10px 0' }}
+        // style={{ width: '75%', margin: '10px 0' }}
       />
       <div className="base-inputs">
         <BaseInput
           onChange={(value) => setDropDownOneValue(value)}
           value={dropDownOneValue}
         />
-        <span>to</span>
+        <Typography style={{ fontSize: '1.25rem' }}>to</Typography>
         <BaseInput
           onChange={(value) => setDropDownTwoValue(value)}
           value={dropDownTwoValue}

@@ -1,8 +1,7 @@
-import React from 'react';
-import { Select, MenuItem } from '@material-ui/core';
 import { BASES } from '../../constants';
 import makeFirstLetterUpperCase from '../../utils/makeFirstLetterUpperCase';
 import { Base } from '../../types';
+import { Select, MenuItem } from '@mui/material';
 
 interface Props {
   onChange: (value: Base) => void;

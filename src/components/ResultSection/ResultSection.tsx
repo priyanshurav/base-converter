@@ -1,4 +1,4 @@
-import React from 'react';
+import { Typography } from '@mui/material';
 import './ResultSection.css';
 
 interface Props {
@@ -7,11 +7,17 @@ interface Props {
 
 function ResultSection({ result }: Props) {
   return (
-    <section className="result-section">
-      <h2 className="result-heading">Result:</h2>
-      <span className="result" style={{ height: '25px' }}>
+    <section className="result-section" style={{ overflow: 'auto' }}>
+      <Typography variant="h2" className="result-heading">
+        Result:
+      </Typography>
+      <Typography
+        variant="body1"
+        className="result"
+        style={{ maxHeight: '10rem', overflow: 'auto' }}
+      >
         {result}
-      </span>
+      </Typography>
     </section>
   );
 }

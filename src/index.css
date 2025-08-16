@@ -2,10 +2,14 @@
   box-sizing: border-box;
   font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
 }
-body {
+body,
+html {
   margin: 0;
   padding: 0;
+  width: 100vw;
+  height: 100vh;
 }
-html {
-  font-size: 16px;
+
+#root {
+  height: 100%;
 }
