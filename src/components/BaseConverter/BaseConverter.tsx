@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import './BaseConverter.css';
 import BaseInput from '../BaseInput/BaseInput';
 import validateInput from '../../utils/validateInput';
-import { Base } from '../../types';
+import type { Base } from '../../types';
 import { BASES } from '../../constants';
 import { IconButton, Typography, TextField } from '@mui/material';
 import { ContentCopy } from '@mui/icons-material';

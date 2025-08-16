@@ -1,6 +1,6 @@
 import { BASES } from '../../constants';
 import makeFirstLetterUpperCase from '../../utils/makeFirstLetterUpperCase';
-import { Base } from '../../types';
+import type { Base } from '../../types';
 import { Select, MenuItem } from '@mui/material';
 
 interface Props {

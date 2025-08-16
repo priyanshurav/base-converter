@@ -1,4 +1,4 @@
-import { Base } from '../types';
+import type { Base } from '../types';
 
 const validDecimalNumbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
@@ -36,7 +36,7 @@ export default (value: string, base: Base): boolean => {
       for (let i = 0; i < splittedDuodecimalText.length; i++)
         if (
           !validDuodecimalNumbers.includes(
-            splittedDuodecimalText[i].toUpperCase()
+            splittedDuodecimalText[i].toUpperCase(),
           )
         )
           return false;

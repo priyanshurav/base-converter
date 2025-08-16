@@ -1,4 +1,4 @@
-import { Bases } from './types';
+import type { Bases } from './types';
 export const LOCAL_STORAGE_THEME_KEY = 'isDark';
 export const BASES: Bases = {
   BINARY: 2,
