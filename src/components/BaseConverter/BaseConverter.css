@@ -9,3 +9,8 @@
   align-items: center;
   width: 100%;
 }
+.copy-icon {
+  position: absolute !important;
+  top: 0;
+  right: 0;
+}

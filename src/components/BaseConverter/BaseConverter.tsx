@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import './BaseConverter.css';
 import BaseInput from '../BaseInput/BaseInput';
 import validateInput from '../../utils/validateInput';
@@ -36,17 +36,21 @@ function BaseConverter({
   };
   const [dropDownOneValue, setDropDownOneValue] = useState<Base>(0);
   const [dropDownTwoValue, setDropDownTwoValue] = useState<Base>(0);
+  const resultRef = useRef<string>('');
   const [inputValue, setInputValue] = useState('');
   const calculate = useCallback(() => {
     if (!dropDownOneValue || !dropDownTwoValue) return;
-    if (!inputValue) return onCalculated('');
+    if (!inputValue) {
+      resultRef.current = '';
+      return onCalculated('');
+    }
     if (!validateInput(inputValue, dropDownOneValue))
       return openSnackbar(getBaseName(dropDownOneValue));
-    onCalculated(
-      baseToBigInt(inputValue, dropDownOneValue)
-        .toString(dropDownTwoValue)
-        .toUpperCase(),
-    );
+    const result = baseToBigInt(inputValue, dropDownOneValue)
+      .toString(dropDownTwoValue)
+      .toUpperCase();
+    resultRef.current = result;
+    onCalculated(result);
   }, [
     dropDownOneValue,
     inputValue,
@@ -60,9 +64,16 @@ function BaseConverter({
 
   return (
     <div className="base-converter">
-      {/* <IconButton>
+      <IconButton
+        className="copy-icon"
+        onClick={() =>
+          resultRef.current !== ''
+            ? navigator.clipboard.writeText(resultRef.current)
+            : null
+        }
+      >
         <ContentCopy />
-      </IconButton> */}
+      </IconButton>
       <Typography
         variant={isHeadingSpaceLow ? 'h5' : 'h4'}
         align="center"
@@ -74,7 +85,6 @@ function BaseConverter({
         label="Enter a value"
         slotProps={{ htmlInput: { 'aria-label': 'Enter a value' } }}
         onChange={(e) => setInputValue(e.target.value)}
-        // style={{ width: '75%', margin: '10px 0' }}
       />
       <div className="base-inputs">
         <BaseInput
